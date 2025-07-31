@@ -8,20 +8,13 @@
 </head>
 <body class="bdy">
     <div class="outer">
-        <h1 class="titl">Temperature Converter</h1>
-        <div class="tmp">
-            <label for="cel">Celsius: </label>
-            <input onchange="computeTemp(event)" type="number" name="cel" id="cel" >
-        </div>
-        <div class="tmp">
-            <label for="far">Fahrenheit: </label>
-            <input onchange="computeTemp(event)" type="number" name="far" id="far" >
-        </div>
-        <div class="tmp">
-            <label for="kel">Kelvin: </label>
-            <input onchange="computeTemp(event)" type="number" name="kel" id="kel">
-        </div>
-
+       <h1 class="txt1">Calculate Age</h1>
+       <div class="frm">
+        <label for="birt">Enter Your Date of Birth</label>
+        <input type="date" id="birt" name="birt">
+        <button id="btn">Submit</button>
+        <p id="sa">Your age is ? years old</p>
+       </div>
     </div>
     <script src="index.js"></script>
 </body>

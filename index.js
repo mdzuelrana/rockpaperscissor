@@ -1,22 +1,24 @@
-const celk=document.getElementById("cel");
-const kelk=document.getElementById("kel");
-const fark=document.getElementById("far");
-function computeTemp(event){
-    const crv = +event.target.value;
-    switch(event.target.name){
-        case "cel":
-            kelk.value=(crv+273.32).toFixed(2);
-            fark.value=(crv*1.8+32).toFixed(2);
-            break;
-        case "kel":
-            celk.value=(crv-273.32).toFixed(2);
-            fark.value=((crv-273.32)*1.8+32).toFixed(2);
-            break;
-        case "far":
-            celk.value=((crv-32)/1.8).toFixed(2);
-            kelk.value=((crv-32)/1.8+273.32).toFixed(2);
-            break;
-        default:
-            break;
+const btnk=document.getElementById("btn");
+const birtk=document.getElementById("birt");
+const sak=document.getElementById("sa");
+function calAge(){
+    const bval=birtk.value;
+    if(bval===""){
+        alert("Please Enter Your Birthdate");
+    }
+    else{
+        const age=cAge(bval);
+        sak.innerText=`Your age is ${age} ${age>1 ? "years":"year"} old`;
     }
 }
+function cAge(bval){
+    const pd=new Date(bval);
+    const cd=new Date();
+    let age=cd.getFullYear()-pd.getFullYear();
+    const m=cd.getMonth()-pd.getMonth();
+    if(m<0 || (m===0 && cd.getDate()<pd.getDate())){
+        age--;
+    }
+    return age;
+}
+btnk.addEventListener("click",calAge);
