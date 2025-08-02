@@ -1,24 +1,35 @@
-const btnk=document.getElementById("btn");
-const birtk=document.getElementById("birt");
-const sak=document.getElementById("sa");
-function calAge(){
-    const bval=birtk.value;
-    if(bval===""){
-        alert("Please Enter Your Birthdate");
+const btnk=document.querySelectorAll("button");
+const rsk=document.getElementById("rs");
+const cscorek=document.getElementById("cscore");
+const uscorek=document.getElementById("uscore");
+let cs=0;
+let us=0;
+btnk.forEach((button) =>{
+    button.addEventListener("click", ()=>{
+        const rst=plays(button.id,cplay());
+        rsk.textContent=rst;
+    })
+})
+
+function cplay(){
+    const ch=["rock","paper","scissor"];
+    const p=Math.floor(Math.random()*ch.length);
+    return ch[p];
+
+}
+function plays(usc,csc){
+    if(usc===csc){
+        return "Its a tie!";
+    }
+    else if((usc==="rock" && csc==="scissor") || (usc==="paper" && csc==="rock") || (usc==="scissor" && csc==="rock")){
+        us++;
+        uscorek.textContent=us;
+
+        return "You win! "+usc+" beats "+csc;
     }
     else{
-        const age=cAge(bval);
-        sak.innerText=`Your age is ${age} ${age>1 ? "years":"year"} old`;
+        cs++;
+        cscorek.textContent=cs;
+        return "Computer win! "+csc+" beats "+usc;
     }
 }
-function cAge(bval){
-    const pd=new Date(bval);
-    const cd=new Date();
-    let age=cd.getFullYear()-pd.getFullYear();
-    const m=cd.getMonth()-pd.getMonth();
-    if(m<0 || (m===0 && cd.getDate()<pd.getDate())){
-        age--;
-    }
-    return age;
-}
-btnk.addEventListener("click",calAge);
